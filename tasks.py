@@ -1,6 +1,30 @@
 from agents import jd_parser, resume_tailor, cover_letter_writer
 
-from crewai import Task
+from crewai import Task, TaskOutput
+from pydantic import BaseModel, Field
+
+# Pydantic Models
+class JobDescriptionAnalysis(BaseModel):
+    job_title: str = Field(description="Target job title")
+    company_type: str = Field(description="Company or organization type if mentioned")
+    required_skills: list[str] = Field(description="Technical and professional skills")
+    responsibilities: list[str] = Field(description="Main responsibilities")
+    required_experience: list[str] = Field(description="Required experience")
+    keywords: list[str] = Field(description="ATS keywords")
+    summary: str = Field(description="Overall summary of the hiring requirements")
+
+# Guardrails
+def validate_jd(result: TaskOutput):
+    report = result.pydantic
+
+    if report is None:
+        return (False, "No structured output generated.")
+    if len(report.required_skills) < 3:
+        return (False, "At least three skills must be identified.")
+    if len(report.keywords) < 5:
+        return (False, "At least five ATS keywords must be extracted.")
+
+    return (True, report)
 
 # JD parser task
 parser_task = Task(
@@ -33,6 +57,8 @@ parser_task = Task(
             - ATS keywords
             - Ranked skills
     """,
+    output_pydantic=JobDescriptionAnalysis,
+    guardrail=validate_jd,
     agent=jd_parser,
     output_file="output/jd_analysis.md"
 )

@@ -30,7 +30,7 @@ if __name__ == "__main__":
 
     print(f"Cover Letter: {os.path.abspath('output/cover_letter.md')}\n")
     print(result)
-    print("=" * 60)
+    print("\n", "=" * 60, "\n")
     print(f"Tailored Resume: {os.path.abspath('output/tailored_resume.md')}\n")
     f = open("output/tailored_resume.md", "r")
     print(f.read())
