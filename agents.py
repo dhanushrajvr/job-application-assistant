@@ -67,3 +67,26 @@ resume_tailor = Agent(
     max_execution_time=600,
     max_rpm=10,
 )
+
+cover_letter_writer = Agent(
+    role="Executive Career Coach",
+    llm=llm,
+    goal="""
+        Write a compelling and personalized cover letter that directly addresses
+        the employer's requirements using evidence from the candidate's resume.
+    """,
+    backstory="""
+        You specialize in writing interview-winning cover letters.
+
+        Every paragraph references real accomplishments from the resume while
+        maintaining a natural, professional tone.
+
+        Your cover letters are concise, persuasive, and tailored specifically
+        to each job description rather than using generic templates.
+    """,
+    verbose=True,
+    respect_context_window=True,
+    max_iter=4,
+    max_execution_time=450,
+    max_rpm=8,
+)

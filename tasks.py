@@ -1,4 +1,4 @@
-from agents import jd_parser, resume_tailor
+from agents import jd_parser, resume_tailor, cover_letter_writer
 
 from crewai import Task
 
@@ -63,4 +63,32 @@ resume_tailor_task = Task(
     context=[parser_task],
     agent=resume_tailor,
     output_file="output/tailored_resume.md",
+)
+
+cover_letter_task = Task(
+    description="""
+        Write a personalized cover letter.
+        
+        Use:
+            • Job Description Analysis
+            • Tailored Resume
+
+        Requirements:
+            1. Address the employer naturally.
+            2. Explain why the candidate fits the role.
+            3. Reference achievements from the resume.
+            4. Demonstrate understanding of the job description.
+            5. Maintain a professional tone.
+            6. Keep the letter approximately 300–450 words.
+
+        Avoid generic phrases.
+        Avoid repeating the resume verbatim.
+        The letter should feel personally written for this employer.
+    """,
+    expected_output="""
+        A polished cover letter suitable for direct submission.
+    """,
+    context=[parser_task, resume_tailor_task],
+    agent=cover_letter_writer,
+    output_file="output/cover_letter.md",
 )
