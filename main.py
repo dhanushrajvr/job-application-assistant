@@ -1,15 +1,16 @@
-from crewai import Crew
+from crewai import Crew, Process
 
-from agents import jd_parser
-from tasks import parser_task
+from agents import jd_parser, resume_tailor
+from tasks import parser_task, resume_tailor_task
 
 JD_PATH = "./inputs/sample_job_description.txt"
 RESUME_PATH = "./inputs/sample_resume.txt"
 
 JAA_crew = Crew(
-    agents=[jd_parser],
-    tasks=[parser_task],
+    agents=[jd_parser, resume_tailor],
+    tasks=[parser_task, resume_tailor_task],
     verbose=True,
+    process=Process.sequential
 )
 
 if __name__ == "__main__":

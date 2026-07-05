@@ -1,4 +1,4 @@
-from agents import jd_parser
+from agents import jd_parser, resume_tailor
 
 from crewai import Task
 
@@ -35,4 +35,32 @@ parser_task = Task(
     """,
     agent=jd_parser,
     output_file="output/jd_analysis.md"
+)
+
+# Resume tailor task
+resume_tailor_task = Task(
+    description="""
+        Read the candidate resume located at: {resume_path}
+
+        Using the Job Description Analysis:
+            1. Match every resume achievement to a job requirement.
+            2. Prioritize the strongest evidence.
+            3. Reorder resume sections.
+            4. Rewrite bullet points for clarity.
+            5. Remove unnecessary emphasis from unrelated work.
+            6. Preserve factual accuracy.
+
+        Never invent experience, companies, projects, skills, numbers, or achievements.
+        Return a fully tailored resume in Markdown.
+    """,
+    expected_output="""
+        A professionally rewritten resume that:
+            - Matches the target job
+            - Uses ATS-friendly wording
+            - Highlights relevant achievements
+            - Maintains factual accuracy
+    """,
+    context=[parser_task],
+    agent=resume_tailor,
+    output_file="output/tailored_resume.md",
 )

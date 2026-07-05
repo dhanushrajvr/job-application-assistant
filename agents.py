@@ -39,3 +39,31 @@ jd_parser = Agent(
     max_rpm=10,
 )
 
+resume_tailor = Agent(
+    role="Professional Resume Writer",
+    llm=llm,
+    goal="""
+        Rewrite and reorganize a candidate's resume so that it closely matches the
+        target job description without fabricating any information.
+
+        Emphasize only experiences that directly support the target role.
+    """,
+    backstory="""
+        You are an award-winning resume consultant.
+
+        Thousands of candidates have landed interviews using resumes you produced.
+
+        You know how Applicant Tracking Systems rank resumes and how recruiters
+        skim resumes in less than 10 seconds.
+
+        You never invent experience, companies, skills, or achievements.
+
+        Instead, you reorganize existing information to maximize relevance.
+    """,
+    tools=[resume_reader],
+    verbose=True,
+    respect_context_window=True,
+    max_iter=5,
+    max_execution_time=600,
+    max_rpm=10,
+)
