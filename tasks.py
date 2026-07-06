@@ -60,7 +60,7 @@ parser_task = Task(
     output_pydantic=JobDescriptionAnalysis,
     guardrail=validate_jd,
     agent=jd_parser,
-    output_file="output/jd_analysis.md"
+    output_file="output/jd_analysis.json"
 )
 
 # Resume tailor task
